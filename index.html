@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBTI 人格测试</title>
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <div class="shell">
+    <section id="intro" class="screen active">
+      <div class="hero card hero-minimal">
+        <h1>MBTI已经过时，SBTI来了。</h1>
+        <div class="hero-actions hero-actions-single">
+          <button id="startBtn" class="btn-primary">开始测试</button>
+          <button id="viewStatsBtn" class="btn-secondary">查看本站统计</button>
+        </div>
+        <div style="margin-top: 20px; font-size: 14px; color: var(--muted); text-align: center; line-height: 1.6; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+          <span>原作者：<a href="https://space.bilibili.com/417038183" target="_blank" rel="noopener">B站@蛆肉儿串儿</a></span>
+          <span>加速：腾讯CDN</span>
+          <span>托管/域名：阿里云 (自费)</span>
+          <span>镜像: by <a href="https://space.bilibili.com/357266529" target="_blank" rel="noopener">zentx</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="screen">
+      <div class="test-wrap card">
+        <div class="topbar">
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="progress-text" id="progressText">0 / 31</div>
+        </div>
+
+        <div id="questionList" class="question-list"></div>
+
+        <div class="actions-bottom">
+          <div class="hint" id="testHint">全选完才会放行。世界已经够乱了，起码把题做完整。</div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="backIntroBtn" class="btn-secondary">返回首页</button>
+            <button id="submitBtn" class="btn-primary">提交并查看结果</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="result" class="screen">
+      <div class="result-wrap card">
+        <div class="result-layout">
+          <div class="result-top">
+            <div class="poster-box" id="posterBox">
+              <img id="posterImage" class="poster-image" alt="人格结果图" />
+              <div id="posterCaption" class="poster-caption">怎么样，被我拿捏了吧？</div>
+            </div>
+
+            <div class="type-box">
+              <div class="type-kicker" id="resultModeKicker">你的主类型</div>
+              <div class="type-name" id="resultTypeName">CTRL（拿捏者）</div>
+              <div class="match" id="matchBadge">匹配度 92%</div>
+              <div class="type-subname" id="resultTypeSub">系统备注会显示在这里。</div>
+            </div>
+          </div>
+
+          <div class="analysis-box">
+            <h3>该人格的简单解读</h3>
+            <p id="resultDesc"></p>
+          </div>
+
+          <div class="stats-tabs">
+            <div class="tab-buttons">
+              <button class="tab-button active" data-tab="personal">个人结果</button>
+              <button class="tab-button" data-tab="global">本站统计</button>
+            </div>
+            <div class="tab-content">
+              <div id="personal-tab" class="tab-pane active">
+                <div id="noResultMessage" style="display: none; text-align: center; padding: 40px 20px;">
+                  <p style="color: var(--muted); margin-bottom: 20px;">还没有测试结果，请先完成测试</p>
+                  <button id="startTestFromResult" class="btn-primary">开始测试</button>
+                </div>
+                <div id="resultContent" style="display: none;">
+                  <div class="dim-box">
+                    <h3>十五维度评分</h3>
+                    <div id="dimList" class="dim-list"></div>
+                  </div>
+                </div>
+              </div>
+              <div id="global-tab" class="tab-pane">
+                <div class="stats-box">
+                  <h3>本站测试数据统计</h3>
+                  <div class="stats-grid">
+                    <div class="stat-card">
+                      <div class="stat-title">总测试次数</div>
+                      <div class="stat-value" id="totalTests">awa</div>
+                      <div class="stat-trend">加载中...</div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-title">最多测试人格</div>
+                      <div class="stat-value" id="topPersonality">qwq</div>
+                      <div class="stat-subtitle">加载中...</div>
+                      <div class="stat-percentage">...</div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-title">平均匹配度</div>
+                      <div class="stat-value" id="avgMatch">awa</div>
+                      <div class="stat-subtitle">加载中...</div>
+                    </div>
+                    <div class="stat-card">
+                      <div class="stat-title">今日测试数</div>
+                      <div class="stat-value" id="todayTests">qwq</div>
+                      <div class="stat-trend">加载中...</div>
+                    </div>
+                  </div>
+
+                  <div class="stats-section">
+                    <h4>人格类型分布</h4>
+                    <div class="distribution-chart" id="personalityDistribution">
+                      <!-- 图表将通过JS动态生成 -->
+                      <div class="chart-placeholder">图表加载中...</div>
+                    </div>
+                  </div>
+
+
+                  <div class="stats-note" style="display: none;">
+                    <p>注：后端服务连接中...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <h3>友情提示</h3>
+            <p id="funNote">本测试仅供娱乐，别拿它当诊断、面试、相亲、分手。</p>
+          </div>
+
+          <div class="note-box">
+            <h3>数据收集声明</h3>
+            <p>本站会收集您的测试结果数据（包括人格类型、维度得分等），仅用于统计分析和改进测试体验，不会泄露您的个人隐私信息。</p>
+          </div>
+
+                    <details class="author-box">
+            <summary>作者的话</summary>
+            <div class="author-content">
+              <p>本测试首发于b站up主蛆肉儿串儿（UID417038183），初衷是劝诫一位爱喝酒的朋友戒酒。</p>
+              <p>由于作者的人格是SHIT愤世者，所以平等的攻击了各位，在此抱歉！！不过我是一个绝世大美女，你们一定会原谅我，有B站的朋友们也可以关注我。</p>
+              <p>关于这个测试，我没法很好的平衡娱乐和专业性，因此对于一些人格的阐释较为模糊或完全不准（如屌丝可能并非真的屌丝），如有冒犯非常抱歉！！</p>
+              <p>再鉴于时间精力有限，就随便搞了一个先这样玩玩，后续会慢慢完善修改的，总之好玩为主，还请不要用于盈利呀。</p>
+              <p>以上是前些作者的话，我这个版本增加了后端统计功能，完全免费 by zentx，欢迎大家试用，有问题随时联系我。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="result-actions">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button id="restartBtn" class="btn-secondary">重新测试</button>
+            <button id="toTopBtn" class="btn-primary">回到首页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Personality Description Modal -->
+  <div id="personalityModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-poster">
+        <img id="modalPosterImage" class="modal-poster-image" alt="人格图片" />
+      </div>
+      <div class="modal-header">
+        <h2 id="modalTypeName"></h2>
+        <div class="modal-type-code" id="modalTypeCode"></div>
+      </div>
+      <div class="modal-body">
+        <p id="modalTypeDesc"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="./main.js">
+    
+  </script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e9a859c2d7b6634',t:'MTc3NTc0ODMwMA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
